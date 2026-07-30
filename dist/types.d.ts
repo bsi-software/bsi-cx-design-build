@@ -8229,6 +8229,10 @@ declare module "src/content-element/template-part/scope-prefill" {
         /**
          * Overrides the prefill value of a template part.
          *
+         * @example
+         * cx.scopePrefill('scope', require('element'))
+         *   .withOverrideValue('part-id', 'different-text')
+         *
          * @param {string} templatePartId - ID of the template part to override.
          * @param {string} value - Replacement value.
          * @returns {ScopePrefill} This scope prefill.

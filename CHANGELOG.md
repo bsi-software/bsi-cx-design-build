@@ -18,6 +18,7 @@ to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 * Fix Scoping and Generation of context file to match CX requirements
 * Fix twing functions
 * Make `_applyMetaPropertyFromValue()` null-safe
+* Fix Scoping and Generation of context file to match CX requirements
 
 [2.0.3]: https://github.com/bsi-software/bsi-cx-design-build/compare/2.0.2...2.0.3
 
