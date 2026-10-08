@@ -579,7 +579,7 @@ export default class TemplateElement extends AbstractBuilder {
     if (this.templateParts && this.templateParts.length) {
       let prefillObject = Object.fromEntries(this.templateParts.map(tP => [tP.partContextId, tP.prefill]));
       if (this._scopePrefills.length || scope) {
-        scope = scope || "root";
+        scope = scope || "main";
         context[scope] = prefillObject;
       }
       else {

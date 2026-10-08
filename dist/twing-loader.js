@@ -526,7 +526,7 @@ const bsiTemplatePart = (0,external_twing_namespaceObject.createFunction)(
   "templateElement",
   (executionContext, elementId, scope) =>
     strToPromise(` data-bsi-element="${elementId}" ${ scope ? `data-bsi-context-scope="${scope}"` : ""}`),
-  [{ name: 'elementId' }, { name: 'scope', defaultValue: "root" }],
+  [{ name: 'elementId' }, { name: 'scope', defaultValue: "main" }],
   { is_safe: ["html"] },
 );
 
@@ -537,7 +537,7 @@ const templateScope = (0,external_twing_namespaceObject.createFunction)(
   "templateScope",
   (executionContext, elementScope, scope) =>
     strToPromise(scope ? `${scope}_${elementScope}` : elementScope),
-  [{ name: 'elementScope' }, { name: 'scope', defaultValue: "root" }],
+  [{ name: 'elementScope' }, { name: 'scope', defaultValue: "main" }],
   { is_safe: ["html"] },
 );
 
