@@ -4449,7 +4449,7 @@ class TemplateElement extends AbstractBuilder {
     if (this.templateParts && this.templateParts.length) {
       let prefillObject = Object.fromEntries(this.templateParts.map(tP => [tP.partContextId, tP.prefill]));
       if (this._scopePrefills.length || scope) {
-        scope = scope || "root";
+        scope = scope || "main";
         context[scope] = prefillObject;
       }
       else {
@@ -8081,13 +8081,6 @@ class TemplatePartFactory {
 
 
 
-
-// interface OverrideValue {
-//   partId: String;
-//   value: String;
-//   attribute: String;
-// }
-
 /** @typedef {import('../template-element').default} TemplateElement */
 
 /**
@@ -8172,7 +8165,6 @@ class ScopePrefill extends AbstractBuilder {
    * @returns {ScopePrefill} This scope prefill.
    */
   withOverrideValue(templatePartId, value, attribute = "value") {
-    // new OverrideValue(templatePartId, value, attribute)
     this._overrideValues.push({
       partId: templatePartId,
       value: value,
@@ -8197,23 +8189,11 @@ class ScopePrefill extends AbstractBuilder {
   addPrefillTo(contextFile, parentScope = "") {
     let combinedScope = parentScope ? `${parentScope}_${this.scope}` : this.scope;
     this.element._loadPrefillIntoContextFile(contextFile, combinedScope);
-    // contextFile[combinedScope] = this._element.templateParts.map(tP => contextFile[combinedScope] = tP.prefill)
-    
-      console.warn('B5:');
-      console.warn(contextFile)
-    // console.warn('B3: '+ JSON.stringify(this.overrideValues))
     this.overrideValues.forEach((override) => {
-      let overrideObj = {}
+      let overrideObj = {};
       overrideObj[override.attribute] = override.value;
       Object.assign(contextFile[combinedScope][override.partId], overrideObj)
-    })
-    // this.element._loadPrefillIntoContextFile(contextFile, combinedScope);
-
-    // Object.entries(this.overrideValues).forEach(
-    //   ([templatePartId, value]) => {
-    //     contextFile[combinedScope][templatePartId].value = value;
-    //   },
-    // );
+    });
   }
 }
 
