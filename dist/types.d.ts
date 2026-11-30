@@ -5848,7 +5848,7 @@ declare module "src/content-element/template-element" {
          * is provided, the default scope name is `root`.
          *
          * @param {Object} context - Context object that receives the template-part prefills.
-         * @param {string} [scope=""] - Target scope name. Defaults to `root`.
+         * @param {string} [scope=""] - Target scope name
          * @returns {void}
          * @private
          */
