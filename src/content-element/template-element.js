@@ -571,20 +571,26 @@ export default class TemplateElement extends AbstractBuilder {
    * is provided, the default scope name is `root`.
    *
    * @param {Object} context - Context object that receives the template-part prefills.
-   * @param {string} [scope=""] - Target scope name. Defaults to `root`.
+   * @param {string} [scope=""] - Target scope name
    * @returns {void}
    * @private
    */
   _loadPrefillIntoContextFile(context, scope = "") {
-    let defaultScope = scope || "root";
-
+    // Element scope
     if (this.templateParts && this.templateParts.length) {
-      let entries = this.templateParts.map(tP => [tP.partContextId, tP.prefill]);
-      context[defaultScope] = Object.fromEntries(entries);
+      let target = context;
+      if (scope) {
+        context[scope] = {};
+        target = context[scope];
+      }
+      this.templateParts.forEach(tp => {
+        target[tp.partContextId] = tp.prefill
+      });
     }
 
+    // prefill scopes
     this._scopePrefills.forEach(sP =>
-      sP.addPrefillTo(this._contextFile, scope)
+      sP.addPrefillTo(context, scope)
     );
   }
 
@@ -594,6 +600,7 @@ export default class TemplateElement extends AbstractBuilder {
 
   _buildInternal() {
     let config = { type: "template-element" };
+    this._contextFile = {};
 
     this._loadPrefillIntoContextFile(this._contextFile);
 
