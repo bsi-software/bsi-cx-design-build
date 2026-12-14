@@ -48,10 +48,9 @@ function run() {
 
   testCase('withOverrideValue replaces the loaded template-part value', () => {
     // The override is applied after the referenced element's prefills were loaded.
-    const element = new TemplateElement().withTemplateParts(
-      new TemplatePart('plain-text', 'Title', 'title-part')
-        .withTextPrefill('Default title')
-    );
+    const templatePart = new TemplatePart('plain-text', 'Title', 'title-part')
+      .withTextPrefill('Default title');
+    const element = new TemplateElement().withTemplateParts(templatePart);
     const context = {};
 
     new ScopePrefill('header', element)
@@ -60,6 +59,29 @@ function run() {
 
     assert.deepStrictEqual(context.header['title-part'], {
       value: 'Overridden title'
+    });
+    // Copy-on-override keeps the referenced element's original prefill unchanged.
+    assert.deepStrictEqual(templatePart.prefill, {
+      value: 'Default title'
+    });
+  });
+
+  testCase('withOverrideValue can replace a custom prefill attribute', () => {
+    // The optional attribute argument supports fields beyond the default "value".
+    const templatePart = new TemplatePart('link', 'Link', 'link-part')
+      .withLinkPrefill('https://example.com', 'Example', 'Description');
+    const element = new TemplateElement().withTemplateParts(templatePart);
+    const context = {};
+
+    new ScopePrefill('header', element)
+      .withOverrideValue('link-part', 'https://example.org', 'url')
+      .addPrefillTo(context);
+
+    assert.deepStrictEqual(context.header['link-part'], {
+      url: 'https://example.org',
+      text: 'Example',
+      description: 'Description',
+      openInNewWindow: false
     });
   });
 
