@@ -175,12 +175,15 @@ export default class PartFactory {
    *
    * @param {string} label
    * @param {string} id
-   * @param {HtmlEditorConfig} htmlEditorConfig
+   * @param {HtmlEditorConfig?} htmlEditorConfig
+   * @param {boolean?} [companionEnabled=true]
    * @returns {Part}
    */
-  FormattedText(label, id, htmlEditorConfig) {
+  FormattedText(label, id, htmlEditorConfig, companionEnabled=true) {
     var part = new Part('formatted-text', label, id)
-    return htmlEditorConfig ? part.withHtmlEditorConfig(htmlEditorConfig) : part;
+    part  = htmlEditorConfig ? part.withHtmlEditorConfig(htmlEditorConfig) : part;
+    part = companionEnabled !== undefined ? part.withCompanionEnabled(companionEnabled) : part;
+    return part;
   }
 
   /**
@@ -299,12 +302,17 @@ export default class PartFactory {
    *
    * @param {string} label
    * @param {string} id
-   * @param {Boolean} studioLinkEnabled
+   * @param {boolean?} studioLinkEnabled
+   * @param {boolean?} companionEnabled
+   * @param {boolean?} multiline
    * @returns {Part}
    */
-  PlainText(label, id, studioLinkEnabled) {
+  PlainText(label, id, studioLinkEnabled, companionEnabled = true, multiline = false) {
     var part = new Part('plain-text', label, id);
-    return studioLinkEnabled !== null ? part.withStudioLinkEnabled(studioLinkEnabled) : part;
+    part = studioLinkEnabled !== undefined ? part.withStudioLinkEnabled(studioLinkEnabled) : part;
+    part = companionEnabled !== undefined ? part.withCompanionEnabled(companionEnabled) : part;
+    part = multiline ? part.withMultiline(multiline) : part; // set only if true, otherwise keep default false
+    return part;
   }
 
   /**

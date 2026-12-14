@@ -1,41 +1,51 @@
 /******/ (() => { // webpackBootstrap
 /******/ 	"use strict";
 /******/ 	// The require scope
-/******/ 	const __webpack_require__ = {};
+/******/ 	var __webpack_require__ = {};
 /******/ 	
 /************************************************************************/
 /******/ 	/* webpack/runtime/define property getters */
-/******/ 	// define getter/value functions for harmony exports
-/******/ 	__webpack_require__.d = (exports, definition) => {
-/******/ 		for(var key in definition) {
-/******/ 			if(__webpack_require__.o(definition, key) && !__webpack_require__.o(exports, key)) {
-/******/ 				Object.defineProperty(exports, key, { enumerable: true, get: definition[key] });
+/******/ 	(() => {
+/******/ 		// define getter functions for harmony exports
+/******/ 		__webpack_require__.d = (exports, definition) => {
+/******/ 			for(var key in definition) {
+/******/ 				if(__webpack_require__.o(definition, key) && !__webpack_require__.o(exports, key)) {
+/******/ 					Object.defineProperty(exports, key, { enumerable: true, get: definition[key] });
+/******/ 				}
 /******/ 			}
-/******/ 		}
-/******/ 	};
+/******/ 		};
+/******/ 	})();
 /******/ 	
 /******/ 	/* webpack/runtime/global */
-/******/ 	__webpack_require__.g = (function() {
-/******/ 		if (typeof globalThis === 'object') return globalThis;
-/******/ 		try {
-/******/ 			return this || new Function('return this')();
-/******/ 		} catch (e) {
-/******/ 			if (typeof window === 'object') return window;
-/******/ 		}
+/******/ 	(() => {
+/******/ 		__webpack_require__.g = (function() {
+/******/ 			if (typeof globalThis === 'object') return globalThis;
+/******/ 			try {
+/******/ 				return this || new Function('return this')();
+/******/ 			} catch (e) {
+/******/ 				if (typeof window === 'object') return window;
+/******/ 			}
+/******/ 		})();
 /******/ 	})();
 /******/ 	
 /******/ 	/* webpack/runtime/hasOwnProperty shorthand */
-/******/ 	__webpack_require__.o = (obj, prop) => (Object.prototype.hasOwnProperty.call(obj, prop));
+/******/ 	(() => {
+/******/ 		__webpack_require__.o = (obj, prop) => (Object.prototype.hasOwnProperty.call(obj, prop))
+/******/ 	})();
 /******/ 	
 /******/ 	/* webpack/runtime/make namespace object */
-/******/ 	// define __esModule on exports
-/******/ 	__webpack_require__.r = (exports) => {
-/******/ 		Object.defineProperty(exports, Symbol.toStringTag, { value: 'Module' });
-/******/ 		Object.defineProperty(exports, '__esModule', { value: true });
-/******/ 	};
+/******/ 	(() => {
+/******/ 		// define __esModule on exports
+/******/ 		__webpack_require__.r = (exports) => {
+/******/ 			if(typeof Symbol !== 'undefined' && Symbol.toStringTag) {
+/******/ 				Object.defineProperty(exports, Symbol.toStringTag, { value: 'Module' });
+/******/ 			}
+/******/ 			Object.defineProperty(exports, '__esModule', { value: true });
+/******/ 		};
+/******/ 	})();
 /******/ 	
 /************************************************************************/
-let __webpack_exports__ = {};
+var __webpack_exports__ = {};
 // ESM COMPAT FLAG
 __webpack_require__.r(__webpack_exports__);
 
@@ -317,6 +327,10 @@ class DesignJsonProperty {
   /**
    * @type {string}
    */
+  static MULTILINE = 'multiline';
+  /**
+   * @type {string}
+   */
   static ALT_TEXT_MANDATORY = 'altTextMandatory';
   /**
    * @type {string}
@@ -346,6 +360,10 @@ class DesignJsonProperty {
    * @type {string}
    */
   static STUDIO_LINK_ENABLED = 'studioLinkEnabled';
+  /**
+   * @type {string}
+   */
+  static COMPANION_ENABLED = 'companionEnabled';
   /**
    * @type {string}
    */
@@ -6507,6 +6525,19 @@ class Part extends AbstractBuilder {
   }
 
   /**
+   * Set a Boolean to indicate if the part should be displayed as a multiline input.
+   * If true, the part will be rendered as a textarea in the CX editor.
+   *
+   * @see {withMultiline}
+   * @param {Boolean} multiline
+   * @returns {Part}
+   */
+  withMultiline(multiline) {
+    this._multiline = multiline;
+    return this.withConfig(DesignJsonProperty.MULTILINE, multiline);
+  }
+
+  /**
    * Set a Boolean to indicate if caption is enabled in editor.
    * If true users can add a caption for the table in CX editor.
    *
@@ -6532,6 +6563,20 @@ class Part extends AbstractBuilder {
     return this.withConfig(DesignJsonProperty.STUDIO_LINK_ENABLED, studioLinkEnabled);
   }
 
+  /**
+   * Set a Boolean to indicate if companion is enabled in the editor.
+   * If false the companion is not shown in the editor.
+   * Only possible for PlainText and FormattedText
+   * 
+   * @since 26.2
+   *
+   * @param {boolean} companionEnabled 
+   * @returns 
+   */
+  withCompanionEnabled(companionEnabled) {
+    return this.withConfig(DesignJsonProperty.COMPANION_ENABLED, companionEnabled);
+  }
+
   _buildInternal() {
     let config = {};
 
@@ -6546,6 +6591,7 @@ class Part extends AbstractBuilder {
       this._applyPropertyIfDefined(DesignJsonProperty.ALT_TEXT_MANDATORY, config, identity);
       this._applyPropertyIfDefined(DesignJsonProperty.CAPTION_ENABLED, config, identity);
       this._applyPropertyIfDefined(DesignJsonProperty.STUDIO_LINK_ENABLED, config, identity);
+      this._applyPropertyIfDefined(DesignJsonProperty.MULTILINE, config, identity);
     }
     else {
       // write HTMLEditorConfig into Meta Property
@@ -7613,12 +7659,15 @@ class PartFactory {
    *
    * @param {string} label
    * @param {string} id
-   * @param {HtmlEditorConfig} htmlEditorConfig
+   * @param {HtmlEditorConfig?} htmlEditorConfig
+   * @param {boolean?} [companionEnabled=true]
    * @returns {Part}
    */
-  FormattedText(label, id, htmlEditorConfig) {
+  FormattedText(label, id, htmlEditorConfig, companionEnabled=true) {
     var part = new Part('formatted-text', label, id)
-    return htmlEditorConfig ? part.withHtmlEditorConfig(htmlEditorConfig) : part;
+    part  = htmlEditorConfig ? part.withHtmlEditorConfig(htmlEditorConfig) : part;
+    part = companionEnabled !== undefined ? part.withCompanionEnabled(companionEnabled) : part;
+    return part;
   }
 
   /**
@@ -7737,12 +7786,17 @@ class PartFactory {
    *
    * @param {string} label
    * @param {string} id
-   * @param {Boolean} studioLinkEnabled
+   * @param {boolean?} studioLinkEnabled
+   * @param {boolean?} companionEnabled
+   * @param {boolean?} multiline
    * @returns {Part}
    */
-  PlainText(label, id, studioLinkEnabled) {
+  PlainText(label, id, studioLinkEnabled, companionEnabled = true, multiline = false) {
     var part = new Part('plain-text', label, id);
-    return studioLinkEnabled !== null ? part.withStudioLinkEnabled(studioLinkEnabled) : part;
+    part = studioLinkEnabled !== undefined ? part.withStudioLinkEnabled(studioLinkEnabled) : part;
+    part = companionEnabled !== undefined ? part.withCompanionEnabled(companionEnabled) : part;
+    part = multiline ? part.withMultiline(multiline) : part; // set only if true, otherwise keep default false
+    return part;
   }
 
   /**
@@ -7903,11 +7957,13 @@ class TemplatePartFactory {
    * @param {string} label
    * @param {string} partContextId
    * @param {boolean?} [studioLinkEnabled=true] - optional parameter
+   * @param {boolean?} [companionEnabled=true] - optional parameter
    * @returns {TemplatePart}
    */
-  PlainText(label, partContextId, studioLinkEnabled = true) {
+  PlainText(label, partContextId, studioLinkEnabled = true, companionEnabled = true) {
     var part = new TemplatePart('plain-text', label, partContextId);
     part = part.addConfigValueIfNotNull(DesignJsonProperty.STUDIO_LINK_ENABLED, studioLinkEnabled, true);
+    part = part.addConfigValueIfNotNull(DesignJsonProperty.COMPANION_ENABLED, companionEnabled, true);
     return part;
   }
 
@@ -7922,12 +7978,14 @@ class TemplatePartFactory {
    * @param {string} partContextId
    * @param {int?} [fieldHeight] - optional parameter
    * @param {boolean?} [studioLinkEnabled=true] - optional parameter
+   * @param {boolean?} [companionEnabled=true] - optional parameter
    * @returns {TemplatePart}
    */
-  MultilinePlainText(label, partContextId, fieldHeight, studioLinkEnabled = true) {
+  MultilinePlainText(label, partContextId, fieldHeight, studioLinkEnabled = true, companionEnabled = true) {
     var part = new TemplatePart('multiline-plain-text', label, partContextId);
     part = part.addConfigValueIfNotNull(DesignJsonProperty.FIELD_HEIGHT, fieldHeight);
     part = part.addConfigValueIfNotNull(DesignJsonProperty.STUDIO_LINK_ENABLED, studioLinkEnabled, true);
+    part = part.addConfigValueIfNotNull(DesignJsonProperty.COMPANION_ENABLED, companionEnabled, true);
     return part;
   }
 
@@ -7941,13 +7999,16 @@ class TemplatePartFactory {
    * @param {string} label
    * @param {string} partContextId
    * @param {HtmlEditorConfig?} [htmlEditorConfig] - optional parameter
+   * @param {boolean?} [companionEnabled=true] - optional parameter
    * @returns {TemplatePart}
    */
-  FormattedText(label, partContextId, htmlEditorConfig) {
+  FormattedText(label, partContextId, htmlEditorConfig, companionEnabled = true) {
     var part = new TemplatePart('formatted-text', label, partContextId)
     if (htmlEditorConfig) {
       part.withHtmlEditorConfig(htmlEditorConfig);
     }
+    part = part.addConfigValueIfNotNull(DesignJsonProperty.HTML_EDITOR_CONFIG_ID, htmlEditorConfig.identifier);
+    part = part.addConfigValueIfNotNull(DesignJsonProperty.COMPANION_ENABLED, companionEnabled, true);
     return part;
   }
 
@@ -7964,7 +8025,7 @@ class TemplatePartFactory {
    * @param {boolean?} [textEnabled=true] - optional parameter to enable / disable text property
    * @returns {TemplatePart}
    */
-  Link(label, partContextId, descriptionEnabled=true, textEnabled=true) {
+  Link(label, partContextId, descriptionEnabled = true, textEnabled = true) {
     var part = new TemplatePart('link', label, partContextId);
     part.addConfigValueIfNotNull(DesignJsonProperty.DESCRIPTION_ENABLED, descriptionEnabled);
     part.addConfigValueIfNotNull(DesignJsonProperty.TEXT_ENABLED, textEnabled);
@@ -8026,12 +8087,12 @@ class TemplatePartFactory {
     // Error handling: Validates the given array of option objects.
     // Ensures that both "text" and "value" fields are unique.
     // Duplicate "text" or "value" entries are not allowed and will throw an error.
-    options = Array.isArray(options) ? options : Object.entries(options).map(([text, value]) => ({  "text": text, "value": value }))
-    if(new Set(options.map(option => option.text)).size !== options.length) {
+    options = Array.isArray(options) ? options : Object.entries(options).map(([text, value]) => ({ "text": text, "value": value }))
+    if (new Set(options.map(option => option.text)).size !== options.length) {
       let optionString = options.map(option => `{ text: ${option.text}, value: ${option.value} }`).join(', ');
       throw new Error(`text in ${optionString} have to be unique`);
     };
-    if(new Set(options.map(option => option.value)).size !== options.length) {
+    if (new Set(options.map(option => option.value)).size !== options.length) {
       let optionString = options.map(option => `{ text: ${option.text}, value: ${option.value} }`).join(', ');
       throw new Error(`value in ${optionString} have to be unique`);
     };
@@ -9000,7 +9061,7 @@ const cx = new DesignFactory();
 
 
 
-const __webpack_export_target__ = exports;
+var __webpack_export_target__ = exports;
 for(var __webpack_i__ in __webpack_exports__) __webpack_export_target__[__webpack_i__] = __webpack_exports__[__webpack_i__];
 if(__webpack_exports__.__esModule) Object.defineProperty(__webpack_export_target__, "__esModule", { value: true });
 /******/ })()

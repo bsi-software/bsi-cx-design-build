@@ -266,6 +266,10 @@ declare module "src/design-json-property" {
         /**
          * @type {string}
          */
+        static MULTILINE: string;
+        /**
+         * @type {string}
+         */
         static ALT_TEXT_MANDATORY: string;
         /**
          * @type {string}
@@ -295,6 +299,10 @@ declare module "src/design-json-property" {
          * @type {string}
          */
         static STUDIO_LINK_ENABLED: string;
+        /**
+         * @type {string}
+         */
+        static COMPANION_ENABLED: string;
         /**
          * @type {string}
          */
@@ -4449,6 +4457,16 @@ declare module "src/content-element/part/part" {
          */
         withAltTextMandatory(altTextMandatory: boolean): Part;
         /**
+         * Set a Boolean to indicate if the part should be displayed as a multiline input.
+         * If true, the part will be rendered as a textarea in the CX editor.
+         *
+         * @see {withMultiline}
+         * @param {Boolean} multiline
+         * @returns {Part}
+         */
+        withMultiline(multiline: boolean): Part;
+        _multiline: boolean;
+        /**
          * Set a Boolean to indicate if caption is enabled in editor.
          * If true users can add a caption for the table in CX editor.
          *
@@ -4466,6 +4484,17 @@ declare module "src/content-element/part/part" {
          * @returns {Part}
          */
         withStudioLinkEnabled(studioLinkEnabled: boolean): Part;
+        /**
+         * Set a Boolean to indicate if companion is enabled in the editor.
+         * If false the companion is not shown in the editor.
+         * Only possible for PlainText and FormattedText
+         *
+         * @since 26.2
+         *
+         * @param {boolean} companionEnabled
+         * @returns
+         */
+        withCompanionEnabled(companionEnabled: boolean): this;
     }
     import AbstractBuilder from "src/abstract-builder";
 }
@@ -7847,10 +7876,11 @@ declare module "src/content-element/part/part-factory" {
          *
          * @param {string} label
          * @param {string} id
-         * @param {HtmlEditorConfig} htmlEditorConfig
+         * @param {HtmlEditorConfig?} htmlEditorConfig
+         * @param {boolean?} [companionEnabled=true]
          * @returns {Part}
          */
-        FormattedText(label: string, id: string, htmlEditorConfig: HtmlEditorConfig): Part;
+        FormattedText(label: string, id: string, htmlEditorConfig: HtmlEditorConfig | null, companionEnabled?: boolean | null): Part;
         /**
          * Get a new HTML content element part builder instance.
          *
@@ -7933,10 +7963,12 @@ declare module "src/content-element/part/part-factory" {
          *
          * @param {string} label
          * @param {string} id
-         * @param {Boolean} studioLinkEnabled
+         * @param {boolean?} studioLinkEnabled
+         * @param {boolean?} companionEnabled
+         * @param {boolean?} multiline
          * @returns {Part}
          */
-        PlainText(label: string, id: string, studioLinkEnabled: boolean): Part;
+        PlainText(label: string, id: string, studioLinkEnabled: boolean | null, companionEnabled?: boolean | null, multiline?: boolean | null): Part;
         /**
          * Get a new social follow content element part builder instance.
          *
@@ -8051,9 +8083,10 @@ declare module "src/content-element/template-part/template-part-factory" {
          * @param {string} label
          * @param {string} partContextId
          * @param {boolean?} [studioLinkEnabled=true] - optional parameter
+         * @param {boolean?} [companionEnabled=true] - optional parameter
          * @returns {TemplatePart}
          */
-        PlainText(label: string, partContextId: string, studioLinkEnabled?: boolean | null): TemplatePart;
+        PlainText(label: string, partContextId: string, studioLinkEnabled?: boolean | null, companionEnabled?: boolean | null): TemplatePart;
         /**
          * Build a new multiple plain text content element part builder instance.
          * All variables here define the behavior in the Content Editor.
@@ -8065,9 +8098,10 @@ declare module "src/content-element/template-part/template-part-factory" {
          * @param {string} partContextId
          * @param {int?} [fieldHeight] - optional parameter
          * @param {boolean?} [studioLinkEnabled=true] - optional parameter
+         * @param {boolean?} [companionEnabled=true] - optional parameter
          * @returns {TemplatePart}
          */
-        MultilinePlainText(label: string, partContextId: string, fieldHeight?: int | null, studioLinkEnabled?: boolean | null): TemplatePart;
+        MultilinePlainText(label: string, partContextId: string, fieldHeight?: int | null, studioLinkEnabled?: boolean | null, companionEnabled?: boolean | null): TemplatePart;
         /**
          * Build a new formatted text content element part builder instance.
          * All variables here define the behavior in the Content Editor.
@@ -8078,9 +8112,10 @@ declare module "src/content-element/template-part/template-part-factory" {
          * @param {string} label
          * @param {string} partContextId
          * @param {HtmlEditorConfig?} [htmlEditorConfig] - optional parameter
+         * @param {boolean?} [companionEnabled=true] - optional parameter
          * @returns {TemplatePart}
          */
-        FormattedText(label: string, partContextId: string, htmlEditorConfig?: HtmlEditorConfig | null): TemplatePart;
+        FormattedText(label: string, partContextId: string, htmlEditorConfig?: HtmlEditorConfig | null, companionEnabled?: boolean | null): TemplatePart;
         /**
          * Build a new link content element part builder instance.
          * All variables here define the behavior in the Content Editor.
