@@ -55,17 +55,30 @@ export class HtmlSanitization extends AbstractBuilder {
     _allowInlineScripts = undefined;
 
     /**
+     * @type {Boolean|undefined}
+     * @private
+     */
+    _allowSrcdocAttribute = undefined;
+
+    /**
      * @returns {Boolean|undefined}
      */
     get allowEventAttributes() {
         return this._allowEventAttributes;
     }
-    
+
     /**
      * @returns {Boolean|undefined}
      */
     get allowInlineScripts() {
         return this._allowInlineScripts;
+    }
+
+     /**
+     * @returns {Boolean|undefined}
+     */
+    get allowSrcdocAttribute() {
+        return this._allowSrcdocAttribute;
     }
 
     /**
@@ -91,6 +104,17 @@ export class HtmlSanitization extends AbstractBuilder {
     }
 
     /**
+     * Set the value of the allowSrcdocAttribute property.
+     *
+     * @param {Boolean} allowSrcdocAttribute - enable or forbid srcdoc attribute on Iframes
+     * @returns {Security}
+     */
+    withAllowSrcdocAttribute(allowSrcdocAttribute) {
+        this._allowSrcdocAttribute = allowSrcdocAttribute;
+        return this;
+    }
+
+    /**
      * @inheritDoc
      */
     _buildInternal() {
@@ -98,7 +122,7 @@ export class HtmlSanitization extends AbstractBuilder {
 
         this._applyPropertyIfDefined('allowEventAttributes', config, identity);
         this._applyPropertyIfDefined('allowInlineScripts', config, identity);
-
+        this._applyPropertyIfDefined('allowSrcdocAttribute', config, identity);
         return config;
     }
 }

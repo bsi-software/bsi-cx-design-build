@@ -743,7 +743,8 @@ export default class Design extends AbstractBuilder {
    *    cx.security.withHtmlSanitization(
    *        cx.htmlSanitization
    *            .withAllowEventAttributes(true)
-   *            .withAllowInlineScripts(false)))
+   *            .withAllowInlineScripts(false)
+   *            .withAllowSrcdocAttribute(false)))
    *
    * @see {@link withRawSecurity} to set a raw value
    * @param {Security} security
@@ -777,13 +778,15 @@ export default class Design extends AbstractBuilder {
    * @see {@link withSecurity} to set a security object
    * @param {boolean} allowEventAttributes
    * @param {boolean} allowInlineScripts
+   * @param {boolean} allowSrcdocAttribute
    * @returns {Design}
    */
-  withSecurityHtmlSanitization(allowEventAttributes = false, allowInlineScripts = false) {
+  withSecurityHtmlSanitization(allowEventAttributes = false, allowInlineScripts = false, allowSrcdocAttribute = false) {
     this._security = this._security || new Security();
     let htmlSanitization = this._security.htmlSanitization || new HtmlSanitization();
     htmlSanitization.withAllowEventAttributes(allowEventAttributes);
     htmlSanitization.withAllowInlineScripts(allowInlineScripts);
+    htmlSanitization.withAllowSrcdocAttribute(allowSrcdocAttribute);
     this._security.withHtmlSanitization(htmlSanitization);
     return this;
   }

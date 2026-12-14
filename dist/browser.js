@@ -1705,17 +1705,30 @@ class HtmlSanitization extends AbstractBuilder {
     _allowInlineScripts = undefined;
 
     /**
+     * @type {Boolean|undefined}
+     * @private
+     */
+    _allowSrcdocAttribute = undefined;
+
+    /**
      * @returns {Boolean|undefined}
      */
     get allowEventAttributes() {
         return this._allowEventAttributes;
     }
-    
+
     /**
      * @returns {Boolean|undefined}
      */
     get allowInlineScripts() {
         return this._allowInlineScripts;
+    }
+
+     /**
+     * @returns {Boolean|undefined}
+     */
+    get allowSrcdocAttribute() {
+        return this._allowSrcdocAttribute;
     }
 
     /**
@@ -1741,6 +1754,17 @@ class HtmlSanitization extends AbstractBuilder {
     }
 
     /**
+     * Set the value of the allowSrcdocAttribute property.
+     *
+     * @param {Boolean} allowSrcdocAttribute - enable or forbid srcdoc attribute on Iframes
+     * @returns {Security}
+     */
+    withAllowSrcdocAttribute(allowSrcdocAttribute) {
+        this._allowSrcdocAttribute = allowSrcdocAttribute;
+        return this;
+    }
+
+    /**
      * @inheritDoc
      */
     _buildInternal() {
@@ -1748,10 +1772,11 @@ class HtmlSanitization extends AbstractBuilder {
 
         this._applyPropertyIfDefined('allowEventAttributes', config, identity);
         this._applyPropertyIfDefined('allowInlineScripts', config, identity);
-
+        this._applyPropertyIfDefined('allowSrcdocAttribute', config, identity)
         return config;
     }
 }
+
 ;// ./src/design/design.js
 
 
@@ -2498,7 +2523,8 @@ class Design extends AbstractBuilder {
    *    cx.security.withHtmlSanitization(
    *        cx.htmlSanitization
    *            .withAllowEventAttributes(true)
-   *            .withAllowInlineScripts(false)))
+   *            .withAllowInlineScripts(false)
+   *            .withAllowSrcdocAttribute(false)))
    *
    * @see {@link withRawSecurity} to set a raw value
    * @param {Security} security
@@ -2532,13 +2558,15 @@ class Design extends AbstractBuilder {
    * @see {@link withSecurity} to set a security object
    * @param {boolean} allowEventAttributes
    * @param {boolean} allowInlineScripts
+   * @param {boolean} allowSrcdocAttribute
    * @returns {Design}
    */
-  withSecurityHtmlSanitization(allowEventAttributes = false, allowInlineScripts = false) {
+  withSecurityHtmlSanitization(allowEventAttributes = false, allowInlineScripts = false, allowSrcdocAttribute = false) {
     this._security = this._security || new Security();
     let htmlSanitization = this._security.htmlSanitization || new HtmlSanitization();
     htmlSanitization.withAllowEventAttributes(allowEventAttributes);
     htmlSanitization.withAllowInlineScripts(allowInlineScripts);
+    htmlSanitization.withAllowSrcdocAttribute(allowSrcdocAttribute);
     this._security.withHtmlSanitization(htmlSanitization);
     return this;
   }
@@ -8686,6 +8714,7 @@ class DesignFactory {
    *      cx.htmlSanitization
    *        .withAllowEventAttributes(true)
    *        .withAllowInlineScripts(false)
+   *        .withAllowSrcdocAttribute(false)
    *   )
    * )
    * @returns {Security}

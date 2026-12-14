@@ -3353,6 +3353,11 @@ declare module "src/design/security" {
          */
         private _allowInlineScripts;
         /**
+         * @type {Boolean|undefined}
+         * @private
+         */
+        private _allowSrcdocAttribute;
+        /**
          * @returns {Boolean|undefined}
          */
         get allowEventAttributes(): boolean | undefined;
@@ -3360,6 +3365,10 @@ declare module "src/design/security" {
          * @returns {Boolean|undefined}
          */
         get allowInlineScripts(): boolean | undefined;
+        /**
+        * @returns {Boolean|undefined}
+        */
+        get allowSrcdocAttribute(): boolean | undefined;
         /**
          * Set the value of the allowEventAttributes property.
          *
@@ -3374,6 +3383,13 @@ declare module "src/design/security" {
          * @returns {Security}
          */
         withAllowInlineScripts(allowInlineScripts: boolean): Security;
+        /**
+         * Set the value of the allowSrcdocAttribute property.
+         *
+         * @param {Boolean} allowSrcdocAttribute - enable or forbid srcdoc attribute on Iframes
+         * @returns {Security}
+         */
+        withAllowSrcdocAttribute(allowSrcdocAttribute: boolean): Security;
     }
     import AbstractBuilder from "src/abstract-builder";
 }
@@ -7325,7 +7341,8 @@ declare module "src/design/design" {
          *    cx.security.withHtmlSanitization(
          *        cx.htmlSanitization
          *            .withAllowEventAttributes(true)
-         *            .withAllowInlineScripts(false)))
+         *            .withAllowInlineScripts(false)
+         *            .withAllowSrcdocAttribute(false)))
          *
          * @see {@link withRawSecurity} to set a raw value
          * @param {Security} security
@@ -7351,9 +7368,10 @@ declare module "src/design/design" {
          * @see {@link withSecurity} to set a security object
          * @param {boolean} allowEventAttributes
          * @param {boolean} allowInlineScripts
+         * @param {boolean} allowSrcdocAttribute
          * @returns {Design}
          */
-        withSecurityHtmlSanitization(allowEventAttributes?: boolean, allowInlineScripts?: boolean): Design;
+        withSecurityHtmlSanitization(allowEventAttributes?: boolean, allowInlineScripts?: boolean, allowSrcdocAttribute?: boolean): Design;
         /**
          * Add a raw key, value pair to the design object.
          *
@@ -8622,6 +8640,7 @@ declare module "src/design/design-factory" {
          *      cx.htmlSanitization
          *        .withAllowEventAttributes(true)
          *        .withAllowInlineScripts(false)
+         *        .withAllowSrcdocAttribute(false)
          *   )
          * )
          * @returns {Security}
