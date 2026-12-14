@@ -285,6 +285,7 @@ export default class DesignFactory {
    *      cx.htmlSanitization
    *        .withAllowEventAttributes(true)
    *        .withAllowInlineScripts(false)
+   *        .withAllowSrcdocAttribute(false)
    *   )
    * )
    * @returns {Security}

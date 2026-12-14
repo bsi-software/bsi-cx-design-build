@@ -46,6 +46,10 @@ module.exports = cx.design
         require('./content-elements/content/column-2'),
         require('../website/content-elements/content/template-button'),
         require("./content-elements/content/script")))
+  .withSecurity(
+    cx.security.withHtmlSanitization(
+      cx.htmlSanitization
+        .withAllowSrcdocAttribute(false)))
   .withHtmlEditorConfigs(
     require('./html-editor-configs/normal'))
   .withNLS(...require('./nls'));
