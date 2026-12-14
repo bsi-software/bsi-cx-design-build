@@ -327,6 +327,10 @@ class DesignJsonProperty {
   /**
    * @type {string}
    */
+  static MULTILINE = 'multiline';
+  /**
+   * @type {string}
+   */
   static ALT_TEXT_MANDATORY = 'altTextMandatory';
   /**
    * @type {string}
@@ -6521,6 +6525,19 @@ class Part extends AbstractBuilder {
   }
 
   /**
+   * Set a Boolean to indicate if the part should be displayed as a multiline input.
+   * If true, the part will be rendered as a textarea in the CX editor.
+   *
+   * @see {withMultiline}
+   * @param {Boolean} multiline
+   * @returns {Part}
+   */
+  withMultiline(multiline) {
+    this._multiline = multiline;
+    return this.withConfig(DesignJsonProperty.MULTILINE, multiline);
+  }
+
+  /**
    * Set a Boolean to indicate if caption is enabled in editor.
    * If true users can add a caption for the table in CX editor.
    *
@@ -6574,6 +6591,7 @@ class Part extends AbstractBuilder {
       this._applyPropertyIfDefined(DesignJsonProperty.ALT_TEXT_MANDATORY, config, identity);
       this._applyPropertyIfDefined(DesignJsonProperty.CAPTION_ENABLED, config, identity);
       this._applyPropertyIfDefined(DesignJsonProperty.STUDIO_LINK_ENABLED, config, identity);
+      this._applyPropertyIfDefined(DesignJsonProperty.MULTILINE, config, identity);
     }
     else {
       // write HTMLEditorConfig into Meta Property
@@ -7770,12 +7788,14 @@ class PartFactory {
    * @param {string} id
    * @param {boolean?} studioLinkEnabled
    * @param {boolean?} companionEnabled
+   * @param {boolean?} multiline
    * @returns {Part}
    */
-  PlainText(label, id, studioLinkEnabled, companionEnabled = true) {
+  PlainText(label, id, studioLinkEnabled, companionEnabled = true, multiline = false) {
     var part = new Part('plain-text', label, id);
     part = studioLinkEnabled !== undefined ? part.withStudioLinkEnabled(studioLinkEnabled) : part;
     part = companionEnabled !== undefined ? part.withCompanionEnabled(companionEnabled) : part;
+    part = multiline ? part.withMultiline(multiline) : part; // set only if true, otherwise keep default false
     return part;
   }
 

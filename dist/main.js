@@ -474,6 +474,10 @@ class DesignJsonProperty {
   /**
    * @type {string}
    */
+  static MULTILINE = 'multiline';
+  /**
+   * @type {string}
+   */
   static ALT_TEXT_MANDATORY = 'altTextMandatory';
   /**
    * @type {string}

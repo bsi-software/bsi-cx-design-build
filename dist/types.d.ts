@@ -266,6 +266,10 @@ declare module "src/design-json-property" {
         /**
          * @type {string}
          */
+        static MULTILINE: string;
+        /**
+         * @type {string}
+         */
         static ALT_TEXT_MANDATORY: string;
         /**
          * @type {string}
@@ -4453,6 +4457,16 @@ declare module "src/content-element/part/part" {
          */
         withAltTextMandatory(altTextMandatory: boolean): Part;
         /**
+         * Set a Boolean to indicate if the part should be displayed as a multiline input.
+         * If true, the part will be rendered as a textarea in the CX editor.
+         *
+         * @see {withMultiline}
+         * @param {Boolean} multiline
+         * @returns {Part}
+         */
+        withMultiline(multiline: boolean): Part;
+        _multiline: boolean;
+        /**
          * Set a Boolean to indicate if caption is enabled in editor.
          * If true users can add a caption for the table in CX editor.
          *
@@ -7951,9 +7965,10 @@ declare module "src/content-element/part/part-factory" {
          * @param {string} id
          * @param {boolean?} studioLinkEnabled
          * @param {boolean?} companionEnabled
+         * @param {boolean?} multiline
          * @returns {Part}
          */
-        PlainText(label: string, id: string, studioLinkEnabled: boolean | null, companionEnabled?: boolean | null): Part;
+        PlainText(label: string, id: string, studioLinkEnabled: boolean | null, companionEnabled?: boolean | null, multiline?: boolean | null): Part;
         /**
          * Get a new social follow content element part builder instance.
          *

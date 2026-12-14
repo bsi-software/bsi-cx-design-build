@@ -304,12 +304,14 @@ export default class PartFactory {
    * @param {string} id
    * @param {boolean?} studioLinkEnabled
    * @param {boolean?} companionEnabled
+   * @param {boolean?} multiline
    * @returns {Part}
    */
-  PlainText(label, id, studioLinkEnabled, companionEnabled = true) {
+  PlainText(label, id, studioLinkEnabled, companionEnabled = true, multiline = false) {
     var part = new Part('plain-text', label, id);
     part = studioLinkEnabled !== undefined ? part.withStudioLinkEnabled(studioLinkEnabled) : part;
     part = companionEnabled !== undefined ? part.withCompanionEnabled(companionEnabled) : part;
+    part = multiline ? part.withMultiline(multiline) : part; // set only if true, otherwise keep default false
     return part;
   }
 
