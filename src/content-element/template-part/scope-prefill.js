@@ -110,9 +110,10 @@ export default class ScopePrefill extends AbstractBuilder {
     let combinedScope = parentScope ? `${parentScope}_${this.scope}` : this.scope;
     this.element._loadPrefillIntoContextFile(contextFile, combinedScope);
     this.overrideValues.forEach((override) => {
-      let overrideObj = {};
-      overrideObj[override.attribute] = override.value;
-      Object.assign(contextFile[combinedScope][override.partId], overrideObj)
+      contextFile[combinedScope][override.partId] = {
+        ...contextFile[combinedScope][override.partId],
+        [override.attribute]: override.value
+      };
     });
   }
 }
