@@ -110,6 +110,11 @@ export default class ScopePrefill extends AbstractBuilder {
     let combinedScope = parentScope ? `${parentScope}_${this.scope}` : this.scope;
     this.element._loadPrefillIntoContextFile(contextFile, combinedScope);
     this.overrideValues.forEach((override) => {
+      if (!Object.prototype.hasOwnProperty.call(contextFile[combinedScope] ?? {}, override.partId)) {
+        throw new TypeError(
+          `Template part "${override.partId}" was not found in scope "${combinedScope}".`
+        );
+      }
       contextFile[combinedScope][override.partId] = {
         ...contextFile[combinedScope][override.partId],
         [override.attribute]: override.value
