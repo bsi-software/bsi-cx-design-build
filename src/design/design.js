@@ -21,6 +21,7 @@ import { Security, HtmlSanitization } from './security';
 /** @typedef {import('../website/website').default} Website */
 /** @typedef {import('../style/style').default} Style */
 /** @typedef {import('../nls/nls').default} NLS */
+/** @typedef {import('./global-placeholder').default} GlobalPlaceholder */
 
 /**
  * This is the builder class to specify a design.
@@ -128,6 +129,12 @@ export default class Design extends AbstractBuilder {
    * @private
    */
   _rawObjects = {};
+
+  /**
+   * @type {RawValue|GlobalPlaceholders|undefined}
+   * @private
+   */
+  _globalPlaceholders = undefined;
 
   /**
    * @returns {RawValue|SchemaVersion|undefined}
@@ -246,6 +253,13 @@ export default class Design extends AbstractBuilder {
    */
   get rawObjects() {
     return this._rawObjects;
+  }
+
+  /**
+   * @returns {RawValue|GlobalPlaceholders|undefined}
+   */
+  get globalPlaceholders() {
+    return this._globalPlaceholders;
   }
 
   /**
@@ -788,6 +802,36 @@ export default class Design extends AbstractBuilder {
     return this;
   }
 
+  /** @typedef {import('./global-placeholder').default} GlobalPlaceholder */
+
+  /**
+   * @example
+   * .withGlobalPlaceholders(
+   *   cx.globalPlaceholder.Image('logo'),
+   *   cx.globalPlaceholder.Text('company-name'))
+   * @param {...GlobalPlaceholder} globalPlaceholders
+   * @returns {Design}
+   */
+  withGlobalPlaceholders(...globalPlaceholders) {
+    this._globalPlaceholders = globalPlaceholders;
+    return this;
+  }
+
+  /**
+ * @example
+ * .withRawGlobalPlaceholders(
+ *   { id: 'fw_logo', type: 'image' },
+ *   { id: 'fw_footer_copyright_year', type: 'text' },
+ *   { id: 'fw_footer_formatted_text', type: 'html' })
+ * @see {@link withGlobalPlaceholders}
+ * @param {...{id: string, type: string}} globalPlaceholders - The raw global placeholder objects.
+ * @returns {Design}
+ */
+  withRawGlobalPlaceholders(...globalPlaceholders) {
+    this._globalPlaceholders = new RawValue(globalPlaceholders);
+    return this;
+  }
+
   /**
    * Add a raw key, value pair to the design object.
    *
@@ -826,6 +870,7 @@ export default class Design extends AbstractBuilder {
     this._applyPropertyIfDefined(DesignJsonProperty.WEBSITE_CONTENT_TYPES, config, constantObjectValue);
     this._applyPropertyIfDefined(DesignJsonProperty.FEATURES, config, builderObjectValue);
     this._applyPropertyIfDefined(DesignJsonProperty.SECURITY, config, builderObjectValue);
+    this._applyPropertyIfDefined(DesignJsonProperty.GLOBAL_PLACEHOLDERS, config, builderObjectValue);
 
     config = Object.assign(config, this._rawObjects);
 

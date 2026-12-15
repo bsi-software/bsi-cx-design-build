@@ -519,6 +519,10 @@ declare module "src/design-json-property" {
          * @type {string}
          */
         static CONFIG_EDITOR_ENABLED: string;
+        /**
+         * @type {string}
+         */
+        static GLOBAL_PLACEHOLDERS: string;
     }
 }
 declare module "src/abstract-builder" {
@@ -6768,6 +6772,71 @@ declare module "src/nls/nls" {
     import AbstractBuilder from "src/abstract-builder";
     import Translation from "src/nls/translation";
 }
+declare module "src/design/global-placeholder" {
+    /**
+     * @example
+     * .withGlobalPlaceholders(
+     *   cx.globalPlaceholder.Image('fw_logo'),
+     *   cx.globalPlaceholder.Text('fw_footer_copyright_year'),
+     *   cx.globalPlaceholder.Html('fw_footer_formatted_text'))
+     * @see {@link GlobalPlaceholderFactory} to create global placeholders
+     * @see {@link Design#withGlobalPlaceholders} to register them in the design
+     */
+    export default class GlobalPlaceholder extends AbstractBuilder {
+        /**
+         * @param {string} [id] - The unique ID of the placeholder.
+         * @param {string} [type] - The placeholder type: <code>image</code>, <code>text</code> or <code>html</code>.
+         */
+        constructor(id?: string, type?: string);
+        /**
+         * @type {string|undefined}
+         * @private
+         */
+        private _id;
+        /**
+         * @type {string|undefined}
+         * @private
+         */
+        private _type;
+        /**
+         * @returns {string|undefined}
+         */
+        get id(): string | undefined;
+        /**
+         * @returns {string|undefined}
+         */
+        get type(): string | undefined;
+        /**
+         * The unique ID of the placeholder.
+         *
+         * @example
+         * .withId('fw_logo')
+         * @param {string} id - The placeholder ID.
+         * @returns {GlobalPlaceholder}
+         */
+        withId(id: string): GlobalPlaceholder;
+        /**
+         * The type of the placeholder.
+         *
+         * @example
+         * .withType('image')
+         * @param {string} type - The placeholder type: <code>image</code>, <code>text</code> or <code>html</code>.
+         * @returns {GlobalPlaceholder}
+         */
+        withType(type: string): GlobalPlaceholder;
+        _buildInternal(): {
+            id: string;
+            type: string;
+        };
+        /**
+         * Clone the configuration.
+         * @param {boolean} [shallow=true] - Create a shallow clone.
+         * @returns {GlobalPlaceholder}
+         */
+        clone(shallow?: boolean): GlobalPlaceholder;
+    }
+    import AbstractBuilder from "src/abstract-builder";
+}
 declare module "src/design/design" {
     /** @typedef {import('./schema-version').SchemaVersion} SchemaVersion */
     /** @typedef {import('./locale').Locale} Locale */
@@ -6784,6 +6853,7 @@ declare module "src/design/design" {
     /** @typedef {import('../website/website').default} Website */
     /** @typedef {import('../style/style').default} Style */
     /** @typedef {import('../nls/nls').default} NLS */
+    /** @typedef {import('./global-placeholder').default} GlobalPlaceholder */
     /**
      * This is the builder class to specify a design.
      *
@@ -6889,6 +6959,11 @@ declare module "src/design/design" {
          */
         private _rawObjects;
         /**
+         * @type {RawValue|GlobalPlaceholders|undefined}
+         * @private
+         */
+        private _globalPlaceholders;
+        /**
          * @returns {RawValue|SchemaVersion|undefined}
          */
         get schemaVersion(): RawValue | SchemaVersion | undefined;
@@ -6956,6 +7031,10 @@ declare module "src/design/design" {
          * @returns {Object}
          */
         get rawObjects(): any;
+        /**
+         * @returns {RawValue|GlobalPlaceholders|undefined}
+         */
+        get globalPlaceholders(): RawValue | GlobalPlaceholders | undefined;
         /**
          * The schema version to use. This is relevant for website templates and all templates for BSI CX 22.0 onwards.
          *
@@ -7354,6 +7433,30 @@ declare module "src/design/design" {
          * @returns {Design}
          */
         withSecurityHtmlSanitization(allowEventAttributes?: boolean, allowInlineScripts?: boolean): Design;
+        /** @typedef {import('./global-placeholder').default} GlobalPlaceholder */
+        /**
+         * @example
+         * .withGlobalPlaceholders(
+         *   cx.globalPlaceholder.Image('logo'),
+         *   cx.globalPlaceholder.Text('company-name'))
+         * @param {...GlobalPlaceholder} globalPlaceholders
+         * @returns {Design}
+         */
+        withGlobalPlaceholders(...globalPlaceholders: import("src/design/global-placeholder").default[]): Design;
+        /**
+       * @example
+       * .withRawGlobalPlaceholders(
+       *   { id: 'fw_logo', type: 'image' },
+       *   { id: 'fw_footer_copyright_year', type: 'text' },
+       *   { id: 'fw_footer_formatted_text', type: 'html' })
+       * @see {@link withGlobalPlaceholders}
+       * @param {...{id: string, type: string}} globalPlaceholders - The raw global placeholder objects.
+       * @returns {Design}
+       */
+        withRawGlobalPlaceholders(...globalPlaceholders: {
+            id: string;
+            type: string;
+        }[]): Design;
         /**
          * Add a raw key, value pair to the design object.
          *
@@ -7392,6 +7495,7 @@ declare module "src/design/design" {
     export type Website = import("src/website/website").default;
     export type Style = import("src/style/style").default;
     export type NLS = import("src/nls/nls").default;
+    export type GlobalPlaceholder = import("src/design/global-placeholder").default;
     import AbstractBuilder from "src/abstract-builder";
     import RawValue from "src/raw-value";
     import { Features } from "src/design/features";
@@ -8393,6 +8497,47 @@ declare module "src/design/design-helper" {
     export type CssClass = import("src/style/css-class").default;
     import { Locale } from "src/design/locale";
 }
+declare module "src/design/global-placeholder-factory" {
+    /**
+     *
+     * @example
+     * .withGlobalPlaceholders(
+     *   cx.globalPlaceholder.Image('fw_logo'),
+     *   cx.globalPlaceholder.Text('fw_footer_copyright_year'),
+     *   cx.globalPlaceholder.Html('fw_footer_formatted_text'))
+     * @see {@link Design#withRawGlobalPlaceholders} to set raw values
+     */
+    export default class GlobalPlaceholderFactory {
+        /**
+         * Create a global placeholder of type <code>image</code>.
+         *
+         * @example
+         * cx.globalPlaceholder.Image('fw_logo')
+         * // => { "id": "fw_logo", "type": "image" }
+         * @param {string} id - The unique ID of the placeholder.
+         * @returns {GlobalPlaceholder}
+         */
+        Image(id: string): GlobalPlaceholder;
+        /**
+         * @example
+         * cx.globalPlaceholder.Text('fw_footer_copyright_year')
+         * // => { "id": "fw_footer_copyright_year", "type": "text" }
+         * @param {string} id - The unique ID of the placeholder.
+         * @returns {GlobalPlaceholder}
+         */
+        Text(id: string): GlobalPlaceholder;
+        /**
+         *
+         * @example
+         * cx.globalPlaceholder.Html('fw_footer_formatted_text')
+         * // => { "id": "fw_footer_formatted_text", "type": "html" }
+         * @param {string} id - The unique ID of the placeholder.
+         * @returns {GlobalPlaceholder}
+         */
+        Html(id: string): GlobalPlaceholder;
+    }
+    import GlobalPlaceholder from "src/design/global-placeholder";
+}
 declare module "src/design/design-factory" {
     /**
      * Use the design factory to minimize the amount of imports when specifying a design.
@@ -8640,6 +8785,17 @@ declare module "src/design/design-factory" {
          */
         get htmlSanitization(): HtmlSanitization;
         /**
+         * Get a new globalPlaceholders config builder instance for the global placeholders builder.
+         *
+         * @example
+         *  .withGlobalPlaceholders(
+         *    cx.globalPlaceholders
+         *      .Text('text1')
+         *  )
+         * @returns {GlobalPlaceholderFactory}
+         */
+        get globalPlaceholder(): GlobalPlaceholderFactory;
+        /**
          * Get a new HTML editor config builder instance.
          *
          * @example
@@ -8819,6 +8975,7 @@ declare module "src/design/design-factory" {
     import { Features } from "src/design/features";
     import { Security } from "src/design/security";
     import { HtmlSanitization } from "src/design/security";
+    import GlobalPlaceholderFactory from "src/design/global-placeholder-factory";
     import HtmlEditorConfig from "src/html-editor-config/html-editor-config";
     import Style from "src/style/style";
     import CssClass from "src/style/css-class";

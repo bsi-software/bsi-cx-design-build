@@ -20,6 +20,7 @@ import Design from "./design";
 import DesignHelper from "./design-helper";
 import { Features } from "./features";
 import { HtmlSanitization, Security } from "./security";
+import GlobalPlaceholderFactory from './global-placeholder-factory';
 
 /**
  * Use the design factory to minimize the amount of imports when specifying a design.
@@ -306,6 +307,21 @@ export default class DesignFactory {
    */
   get htmlSanitization() {
     return new HtmlSanitization();
+  }
+
+  
+  /**
+   * Get a new globalPlaceholders config builder instance for the global placeholders builder.
+   *
+   * @example
+   *  .withGlobalPlaceholders(
+   *    cx.globalPlaceholders
+   *      .Text('text1')
+   *  )
+   * @returns {GlobalPlaceholderFactory}
+   */
+  get globalPlaceholder() {
+    return new GlobalPlaceholderFactory();
   }
 
   /**
