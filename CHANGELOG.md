@@ -6,7 +6,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## latest
-
+* Add global variables feature
 
 ## [2.0.4] - 17.11.2026
 * Add adjustments for correct alpha-channel parsing

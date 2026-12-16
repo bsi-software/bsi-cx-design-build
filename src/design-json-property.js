@@ -279,4 +279,8 @@ export default class DesignJsonProperty {
    * @type {string}
    */
   static CONFIG_EDITOR_ENABLED = "configEditorEnabled";
+  /**
+   * @type {string}
+   */
+  static GLOBAL_PLACEHOLDERS = "globalPlaceholders";
 }

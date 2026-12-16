@@ -46,6 +46,13 @@ module.exports = cx.design
         require('./content-elements/content/column-2'),
         require('../website/content-elements/content/template-button'),
         require("./content-elements/content/script")))
+  /* .withRawGlobalPlaceholders(
+    { "id": "fw_footer_formatted_text", "type": "html" }
+  ) */
+  .withGlobalPlaceholders(
+    cx.globalPlaceholder.Text('fw_footer_copyright_year'),
+    cx.globalPlaceholder.Image('fw_logo')
+  )
   .withHtmlEditorConfigs(
     require('./html-editor-configs/normal'))
   .withNLS(...require('./nls'));
