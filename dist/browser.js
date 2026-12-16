@@ -2561,9 +2561,7 @@ class Design extends AbstractBuilder {
     return this;
   }
 
-  /** @typedef {import('./global-placeholder').default} GlobalPlaceholder */
-
-  /**
+   /**
    * @example
    * .withGlobalPlaceholders(
    *   cx.globalPlaceholder.Image('logo'),

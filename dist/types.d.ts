@@ -7476,16 +7476,15 @@ declare module "src/design/design" {
          * @returns {Design}
          */
         withSecurityHtmlSanitization(allowEventAttributes?: boolean, allowInlineScripts?: boolean): Design;
-        /** @typedef {import('./global-placeholder').default} GlobalPlaceholder */
         /**
-         * @example
-         * .withGlobalPlaceholders(
-         *   cx.globalPlaceholder.Image('logo'),
-         *   cx.globalPlaceholder.Text('company-name'))
-         * @param {...GlobalPlaceholder} globalPlaceholders
-         * @returns {Design}
-         */
-        withGlobalPlaceholders(...globalPlaceholders: import("src/design/global-placeholder").default[]): Design;
+        * @example
+        * .withGlobalPlaceholders(
+        *   cx.globalPlaceholder.Image('logo'),
+        *   cx.globalPlaceholder.Text('company-name'))
+        * @param {...GlobalPlaceholder} globalPlaceholders
+        * @returns {Design}
+        */
+        withGlobalPlaceholders(...globalPlaceholders: GlobalPlaceholder[]): Design;
         /**
        * @example
        * .withRawGlobalPlaceholders(
