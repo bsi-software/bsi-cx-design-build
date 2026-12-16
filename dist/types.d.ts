@@ -6772,8 +6772,51 @@ declare module "src/nls/nls" {
     import AbstractBuilder from "src/abstract-builder";
     import Translation from "src/nls/translation";
 }
+declare module "src/design/global-placeholder-factory" {
+    /**
+     * @import Design from './design.js'
+     * @example
+     * .withGlobalPlaceholders(
+     *   cx.globalPlaceholder.Image('fw_logo'),
+     *   cx.globalPlaceholder.Text('fw_footer_copyright_year'),
+     *   cx.globalPlaceholder.Html('fw_footer_formatted_text'))
+     * @see {@link Design#withRawGlobalPlaceholders} to set raw values
+     */
+    export default class GlobalPlaceholderFactory {
+        /**
+         * Create a global placeholder of type <code>image</code>.
+         *
+         * @example
+         * cx.globalPlaceholder.Image('fw_logo')
+         * // => { "id": "fw_logo", "type": "image" }
+         * @param {string} id - The unique ID of the placeholder.
+         * @returns {GlobalPlaceholder}
+         */
+        Image(id: string): GlobalPlaceholder;
+        /**
+         * @example
+         * cx.globalPlaceholder.Text('fw_footer_copyright_year')
+         * // => { "id": "fw_footer_copyright_year", "type": "text" }
+         * @param {string} id - The unique ID of the placeholder.
+         * @returns {GlobalPlaceholder}
+         */
+        Text(id: string): GlobalPlaceholder;
+        /**
+         *
+         * @example
+         * cx.globalPlaceholder.Html('fw_footer_formatted_text')
+         * // => { "id": "fw_footer_formatted_text", "type": "html" }
+         * @param {string} id - The unique ID of the placeholder.
+         * @returns {GlobalPlaceholder}
+         */
+        Html(id: string): GlobalPlaceholder;
+    }
+    import GlobalPlaceholder from "src/design/global-placeholder";
+}
 declare module "src/design/global-placeholder" {
     /**
+     * @import Design from './design.js'
+     * @import GlobalPlaceholderFactory from './global-placeholder-factory.js'
      * @example
      * .withGlobalPlaceholders(
      *   cx.globalPlaceholder.Image('fw_logo'),
@@ -8496,47 +8539,6 @@ declare module "src/design/design-helper" {
     export type DesignFactory = import("src/design/design-factory").default;
     export type CssClass = import("src/style/css-class").default;
     import { Locale } from "src/design/locale";
-}
-declare module "src/design/global-placeholder-factory" {
-    /**
-     *
-     * @example
-     * .withGlobalPlaceholders(
-     *   cx.globalPlaceholder.Image('fw_logo'),
-     *   cx.globalPlaceholder.Text('fw_footer_copyright_year'),
-     *   cx.globalPlaceholder.Html('fw_footer_formatted_text'))
-     * @see {@link Design#withRawGlobalPlaceholders} to set raw values
-     */
-    export default class GlobalPlaceholderFactory {
-        /**
-         * Create a global placeholder of type <code>image</code>.
-         *
-         * @example
-         * cx.globalPlaceholder.Image('fw_logo')
-         * // => { "id": "fw_logo", "type": "image" }
-         * @param {string} id - The unique ID of the placeholder.
-         * @returns {GlobalPlaceholder}
-         */
-        Image(id: string): GlobalPlaceholder;
-        /**
-         * @example
-         * cx.globalPlaceholder.Text('fw_footer_copyright_year')
-         * // => { "id": "fw_footer_copyright_year", "type": "text" }
-         * @param {string} id - The unique ID of the placeholder.
-         * @returns {GlobalPlaceholder}
-         */
-        Text(id: string): GlobalPlaceholder;
-        /**
-         *
-         * @example
-         * cx.globalPlaceholder.Html('fw_footer_formatted_text')
-         * // => { "id": "fw_footer_formatted_text", "type": "html" }
-         * @param {string} id - The unique ID of the placeholder.
-         * @returns {GlobalPlaceholder}
-         */
-        Html(id: string): GlobalPlaceholder;
-    }
-    import GlobalPlaceholder from "src/design/global-placeholder";
 }
 declare module "src/design/design-factory" {
     /**

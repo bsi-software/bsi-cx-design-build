@@ -8449,8 +8449,9 @@ class DesignHelper {
 
 ;// ./src/design/global-placeholder.js
 
-
 /**
+ * @import Design from './design.js'
+ * @import GlobalPlaceholderFactory from './global-placeholder-factory.js'
  * @example
  * .withGlobalPlaceholders(
  *   cx.globalPlaceholder.Image('fw_logo'),
@@ -8540,7 +8541,7 @@ class GlobalPlaceholder extends AbstractBuilder {
 
 
 /**
- *
+ * @import Design from './design.js'
  * @example
  * .withGlobalPlaceholders(
  *   cx.globalPlaceholder.Image('fw_logo'),
