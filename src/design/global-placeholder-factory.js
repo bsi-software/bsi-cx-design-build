@@ -1,7 +1,7 @@
 import GlobalPlaceholder from "./global-placeholder";
 
 /**
- *
+ * @import Design from './design.js'
  * @example
  * .withGlobalPlaceholders(
  *   cx.globalPlaceholder.Image('fw_logo'),

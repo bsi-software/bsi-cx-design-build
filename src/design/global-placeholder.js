@@ -1,6 +1,7 @@
 import AbstractBuilder from "../abstract-builder";
-
 /**
+ * @import Design from './design.js'
+ * @import GlobalPlaceholderFactory from './global-placeholder-factory.js'
  * @example
  * .withGlobalPlaceholders(
  *   cx.globalPlaceholder.Image('fw_logo'),
