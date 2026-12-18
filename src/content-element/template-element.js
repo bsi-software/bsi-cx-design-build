@@ -576,8 +576,8 @@ export default class TemplateElement extends AbstractBuilder {
    * @private
    */
   _loadPrefillIntoContextFile(context, scope = "") {
-    if (this.templateParts && this.templateParts.length) {
-      let prefillObject = Object.fromEntries(this.templateParts.map(tP => [tP.partContextId, tP.prefill]));
+    if (this.templateParts?.length) {
+      const prefillObject = Object.fromEntries(this.templateParts.map(tP => [tP.partContextId, tP.prefill]));
       if (this._scopePrefills.length || scope) {
         scope = scope || "main";
         context[scope] = prefillObject;
@@ -587,8 +587,8 @@ export default class TemplateElement extends AbstractBuilder {
       }
     }
 
-    this._scopePrefills.forEach(sP =>
-      sP.addPrefillTo(context, scope)
+    this._scopePrefills.forEach(scopePrefill =>
+      scopePrefill.addPrefillTo(context, scope)
     );
   }
 
