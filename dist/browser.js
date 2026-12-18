@@ -4446,15 +4446,19 @@ class TemplateElement extends AbstractBuilder {
    * @private
    */
   _loadPrefillIntoContextFile(context, scope = "") {
-    let defaultScope = scope || "root";
-
-    if (this.templateParts && this.templateParts.length) {
-      let entries = this.templateParts.map(tP => [tP.partContextId, tP.prefill]);
-      context[defaultScope] = Object.fromEntries(entries);
+    if (this.templateParts?.length) {
+      const prefillObject = Object.fromEntries(this.templateParts.map(tP => [tP.partContextId, tP.prefill]));
+      if (this._scopePrefills.length || scope) {
+        scope = scope || "main";
+        context[scope] = prefillObject;
+      }
+      else {
+        Object.assign(context, prefillObject);
+      }
     }
 
-    this._scopePrefills.forEach(sP =>
-      sP.addPrefillTo(this._contextFile, scope)
+    this._scopePrefills.forEach(scopePrefill =>
+      scopePrefill.addPrefillTo(context, scope)
     );
   }
 
@@ -8076,6 +8080,7 @@ class TemplatePartFactory {
 ;// ./src/content-element/template-part/scope-prefill.js
 
 
+
 /** @typedef {import('../template-element').default} TemplateElement */
 
 /**
@@ -8110,10 +8115,10 @@ class ScopePrefill extends AbstractBuilder {
   /**
    * Values that override the referenced element's default prefills.
    *
-   * @type {Object<string, string>}
+   * @type {Object[]}
    * @private
    */
-  _overrideValues = {};
+  _overrideValues = [];
 
   /**
    * @param {string} scope - Name of the scope to prefill.
@@ -8122,7 +8127,7 @@ class ScopePrefill extends AbstractBuilder {
   constructor(scope, element) {
     super();
     this._scope = scope;
-    this._element = element;
+    this._element = Object.assign(new TemplateElement(), element);
   }
 
   /**
@@ -8146,7 +8151,7 @@ class ScopePrefill extends AbstractBuilder {
   /**
    * Returns values that override the element's default part prefills.
    *
-   * @returns {Object<string, string>} Map of template-part IDs to values.
+   * @returns {Object[]} Map of template-part IDs to values.
    */
   get overrideValues() {
     return this._overrideValues;
@@ -8159,8 +8164,12 @@ class ScopePrefill extends AbstractBuilder {
    * @param {string} value - Replacement value.
    * @returns {ScopePrefill} This scope prefill.
    */
-  withOverrideValue(templatePartId, value) {
-    this._overrideValues[templatePartId] = value;
+  withOverrideValue(templatePartId, value, attribute = "value") {
+    this._overrideValues.push({
+      partId: templatePartId,
+      value: value,
+      attribute: attribute
+    });
     return this;
   }
 
@@ -8180,14 +8189,20 @@ class ScopePrefill extends AbstractBuilder {
   addPrefillTo(contextFile, parentScope = "") {
     let combinedScope = parentScope ? `${parentScope}_${this.scope}` : this.scope;
     this.element._loadPrefillIntoContextFile(contextFile, combinedScope);
-
-    Object.entries(this.overrideValues).forEach(
-      ([templatePartId, value]) => {
-        contextFile[combinedScope][templatePartId].value = value;
-      },
-    );
+    this.overrideValues.forEach((override) => {
+      if (!Object.prototype.hasOwnProperty.call(contextFile[combinedScope] ?? {}, override.partId)) {
+        throw new TypeError(
+          `Template part "${override.partId}" was not found in scope "${combinedScope}".`
+        );
+      }
+      contextFile[combinedScope][override.partId] = {
+        ...contextFile[combinedScope][override.partId],
+        [override.attribute]: override.value
+      };
+    });
   }
 }
+
 ;// ./src/website/pagination.js
 
 
