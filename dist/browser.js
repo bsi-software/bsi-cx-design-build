@@ -1772,7 +1772,7 @@ class HtmlSanitization extends AbstractBuilder {
 
         this._applyPropertyIfDefined('allowEventAttributes', config, identity);
         this._applyPropertyIfDefined('allowInlineScripts', config, identity);
-        this._applyPropertyIfDefined('allowSrcdocAttribute', config, identity)
+        this._applyPropertyIfDefined('allowSrcdocAttribute', config, identity);
         return config;
     }
 }
