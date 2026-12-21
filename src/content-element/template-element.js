@@ -222,20 +222,6 @@ export default class TemplateElement extends AbstractBuilder {
   }
 
   /**
-   * Set the raw values to use for this template element. Be aware, that you have to require the context file.
-   *
-   * @example
-   * .withRawContextFile(require('./context.json'))
-   * @param {string} contextFile - The default values for the template parts of this element.
-   * @returns {TemplateElement}
-   * @since BSI CX 25.1
-   */
-  withRawContextFile(contextFile) {
-    this._contextFile = contextFile;
-    return this;
-  }
-
-  /**
    * Set the icon for this template element.
    *
    * @example
@@ -576,15 +562,19 @@ export default class TemplateElement extends AbstractBuilder {
    * @private
    */
   _loadPrefillIntoContextFile(context, scope = "") {
-    let defaultScope = scope || "root";
-
-    if (this.templateParts && this.templateParts.length) {
-      let entries = this.templateParts.map(tP => [tP.partContextId, tP.prefill]);
-      context[defaultScope] = Object.fromEntries(entries);
+    if (this.templateParts?.length) {
+      const prefillObject = Object.fromEntries(this.templateParts.map(tP => [tP.partContextId, tP.prefill]));
+      if (this._scopePrefills.length || scope) {
+        scope = scope || "main";
+        context[scope] = prefillObject;
+      }
+      else {
+        Object.assign(context, prefillObject);
+      }
     }
 
-    this._scopePrefills.forEach(sP =>
-      sP.addPrefillTo(this._contextFile, scope)
+    this._scopePrefills.forEach(scopePrefill =>
+      scopePrefill.addPrefillTo(context, scope)
     );
   }
 

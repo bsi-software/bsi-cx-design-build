@@ -6,6 +6,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## latest
+* Adjust Scoping: only properties in default elements, everything scoped in elements with prefilled dropzones
+* Removed `withRawContextFile` function
 
 
 ## [2.0.4] - 17.11.2026
