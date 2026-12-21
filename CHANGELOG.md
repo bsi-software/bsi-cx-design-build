@@ -7,6 +7,7 @@ to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## latest
 * Adjust Scoping: only properties in default elements, everything scoped in elements with prefilled dropzones
+* Removed `withRawContextFile` function
 
 
 ## [2.0.4] - 17.11.2026

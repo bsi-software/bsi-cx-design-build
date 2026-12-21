@@ -5608,16 +5608,6 @@ declare module "src/content-element/template-element" {
          */
         withFile(file: string): TemplateElement;
         /**
-         * Set the raw values to use for this template element. Be aware, that you have to require the context file.
-         *
-         * @example
-         * .withRawContextFile(require('./context.json'))
-         * @param {string} contextFile - The default values for the template parts of this element.
-         * @returns {TemplateElement}
-         * @since BSI CX 25.1
-         */
-        withRawContextFile(contextFile: string): TemplateElement;
-        /**
          * Set the icon for this template element.
          *
          * @example

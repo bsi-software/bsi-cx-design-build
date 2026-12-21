@@ -4120,20 +4120,6 @@ class TemplateElement extends AbstractBuilder {
   }
 
   /**
-   * Set the raw values to use for this template element. Be aware, that you have to require the context file.
-   *
-   * @example
-   * .withRawContextFile(require('./context.json'))
-   * @param {string} contextFile - The default values for the template parts of this element.
-   * @returns {TemplateElement}
-   * @since BSI CX 25.1
-   */
-  withRawContextFile(contextFile) {
-    this._contextFile = contextFile;
-    return this;
-  }
-
-  /**
    * Set the icon for this template element.
    *
    * @example
